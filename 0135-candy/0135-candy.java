@@ -1,30 +1,31 @@
 class Solution {
     public int candy(int[] ratings) {
-        int candies = 0;
         int[] left = new int[ratings.length];
         int[] right = new int[ratings.length];
 
-        // left neigh check
-        for(int i=0;i<ratings.length;i++){
-            if(i > 0 && ratings[i-1] < ratings[i]){
+        Arrays.fill(left, 1);
+        Arrays.fill(right, 1);
+
+        // consider left child
+        for(int i=1;i<ratings.length;i++){
+            if(ratings[i-1] < ratings[i]){
                 left[i] = left[i-1]+1;
             }
-            else left[i] = 1;
         }
-
-        // right neigh check
-        for(int i=ratings.length-1;i>=0;i--){
-            if(i<ratings.length-1 && ratings[i] > ratings[i+1]){
+        // consider right child
+        for(int i=ratings.length-2;i>=0;i--){
+            if(ratings[i+1] < ratings[i]){
                 right[i] = right[i+1]+1;
             }
-            else right[i] = 1;
         }
 
-        // take max
+        // take max rating
+        int result = 0;
+
         for(int i=0;i<ratings.length;i++){
-            candies += Math.max(left[i], right[i]);
+            result += Math.max(left[i], right[i]);
         }
 
-        return candies;
+        return result;
     }
 }
