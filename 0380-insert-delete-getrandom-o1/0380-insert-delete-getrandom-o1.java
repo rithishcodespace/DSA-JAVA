@@ -1,46 +1,61 @@
-// HashSet -> Insert, Delete -> Average O(1)
-//         -> but get() won't work
+// HashSet -> returns boolean on insert and delete O(1)
+//            but get() won't work
 
-// HashMap -> insert, delete -> Average O(1)
-// getRandom -> ArrayList with random.nextInt(n) -> returns a number between 1,n
-// delete -> swap it with last element, and delete the swapped last idx
+// HashMap -> insert, delete O(1)
+// maintain keys in arraylist -> del (list.remove()) but it is O(n)
+//                               O(1) -> swap idx with last idx and remove last idx
+//                               track the element index inside the same hashmap
+
+// return random using Random class's nextInt(n) 
+
 
 class RandomizedSet {
 
-    HashMap<Integer,Integer> hmap;
-    List<Integer> list;
-    Random random;
+    HashMap<Integer,Integer> map;
+    List<Integer> keys;
 
     public RandomizedSet() {
-        hmap = new HashMap<>();
-        list = new ArrayList<>();
-        random = new Random();
+        map = new HashMap<>();
+        keys = new ArrayList<>();
     }
     
     public boolean insert(int val) {
-        if(hmap.containsKey(val))return false;
-        hmap.put(val, list.size());
-        list.add(val);
-        return true;
+        boolean result = false;
+        if(!map.containsKey(val)){
+            result = true;
+            keys.add(val); // add key in list
+            map.put(val, keys.size()-1); // track the idx
+        }
+        return result;
     }
     
     public boolean remove(int val) {
-        if(!hmap.containsKey(val))return false;
-        // swap idx with lastidx
-        int temp = list.get(list.size()-1);
-        list.set(list.size()-1, list.get(hmap.get(val)));
-        list.set(hmap.get(val), temp);
-        // update the index
-        hmap.put(temp, hmap.get(val));
-        // remove from hashmap
-        hmap.remove(val);
-        // remove the last index
-        list.remove(list.size()-1);
-        return true;
+        boolean result = false;
+        if(map.containsKey(val)){
+            result = true;
+            // swap
+            int temp = keys.get(keys.size()-1);
+            keys.set(keys.size()-1, val);
+            keys.set(map.get(val), temp);
+            // remove last idx
+            keys.remove(keys.size()-1);
+            // update hashmap index mapping
+            map.put(temp, map.get(val));
+            map.remove(val);
+        }
+        return result;
     }
     
     public int getRandom() {
-        int idx = random.nextInt(list.size());
-        return list.get(idx);
+        Random random = new Random();
+        return keys.get(random.nextInt(keys.size()));
     }
 }
+
+/**
+ * Your RandomizedSet object will be instantiated and called as such:
+ * RandomizedSet obj = new RandomizedSet();
+ * boolean param_1 = obj.insert(val);
+ * boolean param_2 = obj.remove(val);
+ * int param_3 = obj.getRandom();
+ */
