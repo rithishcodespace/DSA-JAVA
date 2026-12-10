@@ -1,21 +1,18 @@
 class Solution {
     public int maxArea(int[] height) {
-        int l=0, r=height.length-1, maxArea=0;
+        int l=0, r=height.length-1, max=0;
 
         while(l<r){
-            int length = Math.min(height[l], height[r]);
-            int breadth = r-l;
+            int h = Math.min(height[l], height[r]);
+            int w = r-l;
 
-            int area = length*breadth;
+            int area = h*w;
+            max = Math.max(max, area);
 
-            maxArea = Math.max(maxArea, area);
-
-            if(height[l] > height[r]){
-                r--;
-            }
-            else l++;
+            if(height[l] < height[r])l++;
+            else r--;
         }
 
-        return maxArea;
+        return max;
     }
 }
