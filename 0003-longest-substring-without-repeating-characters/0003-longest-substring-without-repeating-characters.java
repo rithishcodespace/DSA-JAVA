@@ -1,27 +1,24 @@
-// tc: O(n)
-// sc: O(n)
-
 class Solution {
     public int lengthOfLongestSubstring(String s) {
-        int l=0, r=0, maxLen=0;
+        int l=0, r=0, max=0;
         HashMap<Character,Integer> hmap = new HashMap<>();
 
-        while(r<s.length()){
-            // expand
-            hmap.put(s.charAt(r), hmap.getOrDefault(s.charAt(r),0)+1);
-
+        while(r < s.length()){
             // validate
-            while(hmap.get(s.charAt(r)) > 1){
-                hmap.put(s.charAt(l),hmap.get(s.charAt(l))-1);
-                l++;
+            if(hmap.containsKey(s.charAt(r))){
+                l=Math.max(l, hmap.get(s.charAt(r))+1); // l should not go beyond current l
+                hmap.remove(s.charAt(r));
             }
 
-            // save ans
-            maxLen = Math.max(maxLen,r-l+1);
+            hmap.put(s.charAt(r), r);
 
+            // save answer
+            max = Math.max(max, (r-l)+1);
+
+            // expand 
             r++;
         }
 
-        return maxLen;
+        return max;
     }
 }
