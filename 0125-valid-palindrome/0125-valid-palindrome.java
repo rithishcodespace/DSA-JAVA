@@ -1,28 +1,16 @@
-// tc: O(n)
-// sc: O(1)
-
 class Solution {
     public boolean isPalindrome(String s) {
         int l=0, r=s.length()-1;
-        while(l < r){
-            char ch1='a', ch2='a';
-            while(l < s.length() && !isAlphaNum(s.charAt(l))){
-                l++;
-            }
-            while(r >= 0 && !isAlphaNum(s.charAt(r))){
-                r--;
-            }
-            if(l < s.length())ch1 = Character.toLowerCase(s.charAt(l));
-            if(r >= 0)ch2 = Character.toLowerCase(s.charAt(r));
 
-            if(ch1 != ch2)return false;
+        while(l<=r){
+            while(l < s.length() && (s.charAt(l) < 'A' || s.charAt(l) > 'Z') && (s.charAt(l) < 'a' || s.charAt(l) > 'z') && (s.charAt(l) < '0' || s.charAt(l) > '9'))l++;
+            while(r >= 0 && (s.charAt(r) < 'A' || s.charAt(r) > 'Z') && (s.charAt(r) < 'a' || s.charAt(r) > 'z')  && (s.charAt(r) < '0' || s.charAt(r) > '9'))r--;
+
+            if(l<s.length() && r >= 0 && l!=r && Character.toLowerCase(s.charAt(l)) != Character.toLowerCase(s.charAt(r)))return false;
 
             l++;r--;
         }
 
         return true;
     }
-    public boolean isAlphaNum(char ch){
-        return (ch >= 'a' && ch <= 'z' || ch >= 'A' && ch <= 'Z' || ch >= '0' && ch <= '9') ? true : false;
-    }
-} 
+}
