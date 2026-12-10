@@ -9,27 +9,24 @@ class Solution {
 
         for(int i=0;i<graph.length;i++){
             if(color[i] == 0){
-                if(!dfs(i, color, graph))return false;
+                color[i] = 1;
+                if(!dfs(graph, i, color))return false;
             }
         }
 
         return true;
     }
-    public boolean dfs(int u, int[] color, int[][] graph){
-        for(int v : graph[u]){
-            if(color[v] == 0){
-                int prevColor = color[u], currentColor = -1;
+    public boolean dfs(int[][] graph, int node, int[] color){
+        for(int i=0;i<graph[node].length;i++){
+            if(color[graph[node][i]] == 0){
+                int parentColor = color[node];
+                int childColor = parentColor == 1 ? 2 : 1;
 
-                if(prevColor == 0)currentColor = 1;
-                else currentColor = prevColor == 1 ? 2 : 1;
-
-                color[v] = currentColor;
-                if(!dfs(v, color, graph)){
-                    return false;
-                }
+                color[graph[node][i]] = childColor;
+                if(!dfs(graph, graph[node][i], color))return false;
             }
-            else if(color[v] == color[u]){
-                return false; // already child colored
+            else if(color[node] == color[graph[node][i]]){
+                return false;
             }
         }
 
