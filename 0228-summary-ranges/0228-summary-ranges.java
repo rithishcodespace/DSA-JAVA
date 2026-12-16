@@ -1,41 +1,29 @@
 class Solution {
     public List<String> summaryRanges(int[] nums) {
-        List<String> ans = new ArrayList<>();
-        List<Integer> temp = new ArrayList<>();
+        List<String> result = new ArrayList<>();
+        if(nums.length == 0)return result;
+        
+        int prev = nums[0], start = nums[0];
 
-        for(int i=0;i<nums.length;i++){
-            if(i==0)temp.add(nums[i]);
-            else{
-                if(nums[i]-nums[i-1] != 1){
-                    String str = "";
-                    if(temp.size() == 1){
-                        str += temp.get(0);
-                    }
-                    else{
-                        str += temp.get(0);
-                        str += "->";
-                        str += temp.get(temp.size()-1);
-                    }
-                    ans.add(str);
-                    temp.clear();
+        for(int i=1;i<nums.length;i++){
+            int curr = nums[i];
+            if(curr-prev != 1){
+                if(start == prev)result.add(String.valueOf(prev));
+                else{
+                    result.add(String.valueOf(start) + "->" + String.valueOf(prev));
                 }
-                temp.add(nums[i]);
+
+                start = curr;
             }
+            prev = curr;
         }
 
-        if(temp.size() > 0){
-            String str = "";
-            if(temp.get(0) == temp.get(temp.size()-1)){
-                str += temp.get(0);
-            }
-            else{
-                str += temp.get(0);
-                str += "->";
-                str += temp.get(temp.size()-1);
-            }
-            ans.add(str);
+        // left out ones
+        if(start == prev)result.add(String.valueOf(prev));
+        else{
+            result.add(String.valueOf(start) + "->" + String.valueOf(prev));
         }
 
-        return ans;
+        return result;
     }
 }
