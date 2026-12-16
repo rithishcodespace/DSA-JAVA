@@ -1,32 +1,37 @@
-// y1 >= x2
-// used stack to track curr and prev
+// x2 <= y1
+// used stack to store previous 
 
 class Solution {
     public int[][] merge(int[][] intervals) {
-        Arrays.sort(intervals, (a,b) -> a[0]-b[0]);
-
         Stack<int[]> stack = new Stack<>();
+
+        Arrays.sort(intervals, (a,b) -> a[0]-b[0]);
 
         for(int[] curr : intervals){
             if(!stack.isEmpty()){
                 int[] prev = stack.peek();
-                
-                // overlap condition
-                if(prev[1] >= curr[0]){
+
+                if(curr[0] <= prev[1]){
+                    int start = Math.min(curr[0], prev[0]);
+                    int end = Math.max(curr[1], prev[1]);
+
                     stack.pop();
-                    stack.push(new int[]{prev[0], Math.max(prev[1], curr[1])});
+                    stack.push(new int[]{start, end});
                 }
-                else stack.push(curr);
+                else{
+                    stack.push(curr);
+                }
+
             }
             else stack.push(curr);
         }
 
         int idx=0;
-        int[][] ans = new int[stack.size()][2];
+        int[][] result = new int[stack.size()][2];
         for(int[] arr : stack){
-            ans[idx++] = arr;
+            result[idx++] = arr;
         }
 
-        return ans;
+        return result;
     }
 }
