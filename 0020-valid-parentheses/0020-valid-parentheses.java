@@ -1,32 +1,31 @@
-// tc: O(n)
-// sc: O(n)
-
 class Solution {
     public boolean isValid(String s) {
         Stack<Character> stack = new Stack<>();
-        for(int i=0;i<s.length();i++){
-            char bracket = s.charAt(i);
 
-            if(bracket == '(' || bracket == '[' || bracket == '{'){
-                stack.push(bracket);
+        for(int i=0;i<s.length();i++){
+            char ch = s.charAt(i);
+
+            if(ch == '(' || ch == '[' || ch == '{'){
+                stack.push(ch);
             }
             else{
-                if(stack.isEmpty())return false;
-                else if(bracket == ')' && stack.peek() == '('){
-                    stack.pop();
-                }
-                else if(bracket == ']' && stack.peek() == '['){
-                    stack.pop();
-                }
-                else if(bracket == '}' && stack.peek() == '{'){
-                    stack.pop();
+                if(!stack.isEmpty()){
+                    char poped = stack.pop();
+
+                    if(poped == '(' && ch != ')'){
+                        return false;
+                    }
+                    else if(poped == '{' && ch != '}'){
+                        return false;
+                    }
+                    else if(poped == '[' && ch != ']'){
+                        return false;
+                    }
                 }
                 else return false;
             }
         }
 
-        if(!stack.isEmpty())return false;
-
-        return true;
+        return (stack.isEmpty()) ? true : false;
     }
 }
