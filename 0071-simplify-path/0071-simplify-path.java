@@ -3,24 +3,21 @@ class Solution {
         Stack<String> stack = new Stack<>();
         String[] directory = path.split("/");
 
-        for(String dir : directory){
-            if(dir.equals(".") || dir.isEmpty()){
-                continue;
-            }
-            else if(dir.equals("..")){
+        for(int i=0;i<directory.length;i++){
+            if(directory[i].equals("..")){
                 if(!stack.isEmpty())stack.pop();
             }
-            else{
-                stack.push(dir);
+            else if(!directory[i].equals(".") && !directory[i].equals("")){
+                stack.push(directory[i]);
             }
         }
 
         StringBuilder sb = new StringBuilder();
-
-        while(!stack.isEmpty()){
-            sb.insert(0, "/"+stack.pop());
+        for(String x : stack){
+            sb.append("/");
+            sb.append(x);
         }
 
-        return sb.isEmpty() ? "/" : sb.toString();
+        return sb.length() == 0 ? "/" : sb.toString();
     }
 }
