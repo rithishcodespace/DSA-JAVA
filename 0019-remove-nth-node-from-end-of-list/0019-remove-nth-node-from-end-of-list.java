@@ -1,37 +1,37 @@
-// fast and slow pointer
-// when fast is at n, slow should be at fast-k
-// so start slow at 1'st node, fast at k'th node, move both my one move
-
-// tc: O(n)
-// sc: O(1)
+// two pointers
+// second pointer at k
+// first pointer at 1
+// move them parallely when second pointer reaches null, the node needs to be removed is first pointer
 
 class Solution {
-    public ListNode removeNthFromEnd(ListNode head, int k) {
-        ListNode slow = head, prev = null;
-        ListNode fast = fixPointer(head, k);
+    public ListNode removeNthFromEnd(ListNode head, int n) {
+        ListNode curr1 = head;
+        ListNode curr2 = head;
 
-        while(fast.next != null){
-            // maintains slows -> prev 
-            prev = slow;
-
-            slow = slow.next;
-            fast = fast.next;
-
-        }
-        // corner case
-        if(slow == head){
-            return (head.next == null) ? null : head.next;
+        // make distance between curr2 and curr1 as n
+        while(curr2 != null && --n > 0){
+            curr2 = curr2.next;
         }
 
-        // remove slow
-        prev.next = slow.next;
-
-        return head;
-    }
-    public ListNode fixPointer(ListNode head, int k){
-        for(int i=0;i<k-1;i++){
-            head = head.next;
+        // invalid head
+        if(n > 0)return null;
+        // head needs to be removed
+        if(curr2 == null || curr2.next == null){
+            return head.next;
         }
+
+        ListNode prev = null;
+        while(curr2.next != null){
+            prev = curr1;
+
+            curr1 = curr1.next;
+            curr2 = curr2.next;
+        }
+
+        // remove curr1
+        if(prev == null)return null;
+        prev.next = curr1.next;
+
         return head;
     }
 }
