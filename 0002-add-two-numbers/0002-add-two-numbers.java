@@ -1,37 +1,59 @@
-// since the list is stored in reversed order, dont wont worry about diff lengths
-// sum it, pass the carry to right, not to left
-
-// tc: O(n)
-// sc: O(max(n, m))
-
+/**
+ * Definition for singly-linked list.
+ * public class ListNode {
+ *     int val;
+ *     ListNode next;
+ *     ListNode() {}
+ *     ListNode(int val) { this.val = val; }
+ *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }
+ * }
+ */
 class Solution {
     public ListNode addTwoNumbers(ListNode l1, ListNode l2) {
-        int carry = 0;
+        int remainder = 0;
+
+        ListNode curr1 = l1;
+        ListNode curr2 = l2;
+
         ListNode dummy = new ListNode();
-        ListNode ans = dummy;
-        while(l1 != null || l2 != null){
-            int num1 = (l1 != null) ? l1.val : 0;
-            int num2 = (l2 != null) ? l2.val : 0;
+        ListNode result = dummy;
 
-            int sum = num1 + num2 + carry;
+        while(curr1 != null || curr2 != null){
+            if(curr1 != null && curr2 != null){
+                int sum = curr1.val + curr2.val + remainder;
+                if(sum >= 10){
+                    remainder = sum/10;
+                    sum = sum%10;
+                }
+                else remainder = 0;
+                result.next = new ListNode(sum);
+            }
+            else if(curr1 != null){
+                int sum = curr1.val + remainder;
+                if(sum >= 10){
+                    remainder = sum/10;
+                    sum = sum%10;
+                }
+                else remainder = 0;
+                result.next = new ListNode(sum);
+            }
+            else{
+                int sum = curr2.val + remainder;
+                if(sum >= 10){
+                    remainder = sum/10;
+                    sum = sum%10;
+                }
+                else remainder = 0;
+                result.next = new ListNode(sum);
+            }
 
-            int digit = sum%10;
-
-            if(sum >= 10)carry = sum / 10;
-            else carry = 0;
-
-            dummy.next = new ListNode(digit);
-            dummy = dummy.next;
-
-            if(l1 != null)l1 = l1.next;
-            if(l2 != null)l2 = l2.next;
+            result = result.next;
+            if(curr1 != null)curr1 = curr1.next;
+            if(curr2 != null)curr2 = curr2.next;
         }
 
-        if(carry > 0){
-            dummy.next = new ListNode(carry);
-            dummy = dummy.next;
-        }
+        if(remainder > 0)result.next = new ListNode(remainder);
 
-        return ans.next;
+        return dummy.next;
     }
 }
