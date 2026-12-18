@@ -1,23 +1,18 @@
-// tortoise and hare
+// tortoise and hare algo
 
-// both will me at a point, since distance first increase, after meeting a cycle their distance decreases and eventually reaches 0
-
-// tc: O(n)
-// sc: O(1)
+// they eventually collide, since the distance between them will begin to reduce once they get into a cycle
 
 public class Solution {
     public boolean hasCycle(ListNode head) {
-        if(head == null)return false;
+        ListNode tortoise = head;
+        ListNode hare = head;
 
-        ListNode slow = head, fast = head;
-
-        while(fast  != null && fast.next != null){
-            slow = slow.next;
-            fast = fast.next.next;
-
-            if(slow == fast)return true;
-        }  
-
+        while(tortoise != null && hare != null && hare.next != null){
+            tortoise = tortoise.next;
+            hare = hare.next.next;
+            
+            if(tortoise == hare)return true;
+        }
         return false;
     }
 }
