@@ -1,20 +1,17 @@
-// postorder
-
 class Solution {
     public TreeNode invertTree(TreeNode root) {
-        return post_order(root);
+        post_order(root);   
+        return root;     
     }
-    public TreeNode post_order(TreeNode root){
-        if(root == null){
-            return null;
-        }
+    public void post_order(TreeNode root){
+        if(root == null)return;
 
-        TreeNode left = post_order(root.left);
-        TreeNode right = post_order(root.right);
+        post_order(root.left);
+        post_order(root.right);
 
-        root.left = right;
-        root.right = left;
-
-        return root;
+        // swap the left and right nodes
+        TreeNode temp = root.left;
+        root.left = root.right;
+        root.right = temp;
     }
 }
