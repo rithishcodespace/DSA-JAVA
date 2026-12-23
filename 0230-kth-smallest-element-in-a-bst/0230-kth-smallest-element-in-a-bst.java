@@ -1,25 +1,23 @@
-// tc: O(n)
-// sc: O(tree height)
+// inorder gives sorted order
 
 class Solution {
-    int ans = 0, cnt=0;
-
+    int ans = -1,k;
     public int kthSmallest(TreeNode root, int k) {
-        inorder(root, k);    
-        return ans;    
+        this.k=k;
+        inorder(root);
+        return ans;
     }
-
-    public void inorder(TreeNode root, int k){
+    public void inorder(TreeNode root){
         if(root == null)return;
 
-        inorder(root.left, k);
+        inorder(root.left);
 
-        cnt++;
-        if(cnt == k){
+        k--;
+        if(k == 0 && ans == -1){
             ans = root.val;
             return;
         }
 
-        inorder(root.right, k);
+        inorder(root.right);
     }
 }
