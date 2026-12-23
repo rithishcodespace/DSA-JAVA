@@ -1,19 +1,20 @@
+// pre-order traversal
+// at each level, set the visited node to that level (index)
+
 class Solution {
-
-    List<Integer> list = new ArrayList<>();
-
     public List<Integer> rightSideView(TreeNode root) {
-        preorder(root, 0);
+        List<Integer> list = new ArrayList<>();
+        pre_order(root, list, 0);
         return list;
     }
-
-    public void preorder(TreeNode root, int level){
+    public void pre_order(TreeNode root, List<Integer> list, int level){
         if(root == null)return;
 
         if(list.size() <= level)list.add(root.val);
         else list.set(level, root.val);
+        
+        pre_order(root.left, list, level+1);
+        pre_order(root.right, list, level+1);
 
-        preorder(root.left, level+1);
-        preorder(root.right, level+1);
     }
 }
