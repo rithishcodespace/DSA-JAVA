@@ -1,39 +1,29 @@
-// for each index (fill with available elements)
-
-// Time: O(n * n!)
-// Space: O(n)             // auxiliary (recursion + list + map)
-// Output Space: O(n * n!)
+// idx -> pos on answer array
 
 class Solution {
-
-    List<List<Integer>> ans = new ArrayList<>();
-
     public List<List<Integer>> permute(int[] nums) {
-        HashMap<Integer,Integer> map = new HashMap<>();
-        for(int num : nums){
-            map.put(num, map.getOrDefault(num,0)+1);
-        }
+        int[] vis = new int[nums.length];
+        List<List<Integer>> ans = new ArrayList<>();
 
-        solve(0, nums, new ArrayList<>(), map);
+        recursion(0, vis, nums, ans, new ArrayList<>());
         return ans;
     }
-
-    public void solve(int idx, int[] nums, List<Integer> list, HashMap<Integer,Integer> map){
-        if(idx == nums.length){
-            ans.add(new ArrayList<>(list));
+    public void recursion(int idx, int[] vis, int[] nums, List<List<Integer>> ans, List<Integer> perm){
+        if(idx >= nums.length){ 
+            ans.add(new ArrayList<>(perm));
             return;
         }
 
-        // place every possible val in this index
-        for(int key : map.keySet()){
-            if(map.get(key) > 0){
-                list.add(key);
-                map.put(key, map.get(key)-1);
+        for(int i=0;i<nums.length;i++){
+            if(vis[i] == 0){
+                perm.add(nums[i]);
+                vis[i] = 1;
 
-                solve(idx+1, nums, list, map); 
+                recursion(idx+1, vis, nums, ans, perm);
 
-                list.remove(list.size()-1); // backtrack
-                map.put(key, map.getOrDefault(key,0)+1);
+                // backtrack
+                perm.remove((Integer)nums[i]);
+                vis[i] = 0;
             }
         }
     }
