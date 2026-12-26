@@ -1,42 +1,43 @@
-// Time Complexity  : O(m × n × 3^L)
-// Space Complexity : O(m × n + L)
-
 class Solution {
-    int[][] visited;
+    int[][] dir = {{-1,0},{1,0},{0,-1},{0,1}};
     public boolean exist(char[][] board, String word) {
-        visited = new int[board.length][board[0].length];
+        int[][] visited = new int[board.length][board[0].length];
         for(int i=0;i<board.length;i++){
             for(int j=0;j<board[0].length;j++){
                 if(board[i][j] == word.charAt(0)){
-                    if(dfs(i, j, 1, word, board)){
+                    visited[i][j] = 1;
+                    if(bfs(i, j, 0, board, word, visited)){
                         return true;
                     }
+                    visited[i][j] = 0;
                 }
             }
         }
+
         return false;
     }
-    public boolean dfs(int r, int c, int idx, String word, char[][] board){
-        if(idx == word.length())return true;
+    public boolean bfs(int r, int c, int idx, char[][] board, String word, int[][] visited){
+        if (board[r][c] != word.charAt(idx)) return false;
 
-        int[][] dir = {{-1,0}, {1,0}, {0,-1}, {0,1}};
+        // We have matched the final character
+        if (idx == word.length() - 1) return true;
 
-        for(int[] d : dir){
-            int nr = r + d[0];
-            int nc = c + d[1];
+        boolean result = false;
 
-            if(nr >= 0 && nr < board.length && nc >= 0 && nc < board[0].length){
-                if(board[nr][nc] == word.charAt(idx) && visited[nr][nc] == 0){
-                    visited[r][c] = 1;
-                    if(dfs(nr, nc, idx+1, word, board)){
-                        visited[r][c] = 0; // backtrack
-                        return true;
-                    }
-                    visited[r][c] = 0; // backtrack
+        if(board[r][c] == word.charAt(idx)){
+            for(int[] d : dir){
+                int nr = r+d[0];
+                int nc = c+d[1];
+
+                if(nr >= 0 && nr < board.length && nc >= 0 && nc < board[0].length && visited[nr][nc] == 0){
+                    visited[nr][nc] = 1;
+                    result = result || bfs(nr, nc, idx+1, board, word, visited);
+                    // backtrack
+                    visited[nr][nc] = 0;
                 }
             }
         }
-
-        return false;
+        
+        return result;
     }
 }
