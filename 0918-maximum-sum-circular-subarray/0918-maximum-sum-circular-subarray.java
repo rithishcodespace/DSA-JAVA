@@ -1,20 +1,31 @@
+// case1 -> ans is int first subarray (normal kadane)
+// case2 -> ans will be overlapped with second subarray (total sum - min subarray sum)
+
 class Solution {
     public int maxSubarraySumCircular(int[] nums) {
-        int total_sum = 0;
-        int curr_max = 0, curr_min = 0, max = Integer.MIN_VALUE, min = Integer.MAX_VALUE;
+        int max = nums[0], sum1 = 0, min = nums[0], sum2 = 0, total_sum = 0;
 
-        for(int num : nums){
-            total_sum += num;
+        for(int i=0;i<nums.length;i++){
+            total_sum += nums[i];
 
-            curr_max = Math.max(num, curr_max+num);
-            max = Math.max(max, curr_max);
+            sum1 += nums[i];
+            max = Math.max(sum1, max);
+            
+            if(sum1 < 0){
+                sum1 = 0;
+            }
 
-            curr_min = Math.min(num, curr_min+num);
-            min = Math.min(min, curr_min);
+            sum2 += nums[i];
+            min = Math.min(sum2, min);
+
+            if(sum2 > 0){
+                sum2 = 0;
+            }
         }
 
-        if(max < 0)return max;
+        // All elements are negative
+        if (max < 0) return max;
 
-        return Math.max(max, total_sum-min);
+        return Math.max(max,total_sum-min);
     }
 }
