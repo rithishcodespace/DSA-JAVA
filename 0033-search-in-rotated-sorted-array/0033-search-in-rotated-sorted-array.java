@@ -1,27 +1,29 @@
+// find which half is sorted
+
 class Solution {
     public int search(int[] nums, int target) {
         int l=0, r=nums.length-1;
 
-        while(l<=r){
+        while(l<r){
             int mid = l+(r-l)/2;
 
-            if(nums[mid] == target){
-                return mid;
-            }
-            else if(nums[l] <= nums[mid]){
-                if(target >= nums[l] && target <= nums[mid]){
-                    r=mid-1;
+            if(nums[mid] == target)return mid;
+            if(nums[l] <= nums[mid]){ // left half sorted
+                if(nums[l] <= target && target <= nums[mid]){ // target exists inside left half
+                    
                 }
-                else l=mid+1;
-            }
-            else{
-                if(target >= nums[mid] && target <= nums[r]){
-                    l=mid+1;
+                else{
+
                 }
-                else r=mid-1;
+            }
+            else{ // right half sorted
+                if(nums[l] <= target && target <= nums[mid]){ // target exists inside right half
+
+                }
+                else{
+
+                }
             }
         }
-
-        return -1;
     }
 }
