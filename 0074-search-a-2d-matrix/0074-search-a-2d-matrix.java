@@ -1,16 +1,15 @@
-// approach 1 -> find row with (start >= target <= end)
-// approach 2 -> l = 0, r = no.of cells-1
-// r = mid/col, c = mid%col
-
-// tc: O(log(m+n))
-// sc: O(1)
+// convert 2d into 1d 
+// l=0, r=total no.of cells
+// r=mid/cols, c=mid%cols
 
 class Solution {
     public boolean searchMatrix(int[][] matrix, int target) {
-        int l=0, r=(matrix.length * matrix[0].length)-1, cols=matrix[0].length;
+        int l=0, r=(matrix.length*matrix[0].length)-1;
+
         while(l <= r){
             int mid = l+(r-l)/2;
-            int row = mid/cols, col=mid%cols;
+            int row = mid/matrix[0].length;
+            int col = mid%matrix[0].length;
 
             if(matrix[row][col] == target){
                 return true;
