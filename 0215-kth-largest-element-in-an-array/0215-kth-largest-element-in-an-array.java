@@ -1,13 +1,15 @@
+// remove n-2 small elements
+// top will be the answer
+
 class Solution {
     public int findKthLargest(int[] nums, int k) {
         PriorityQueue<Integer> minHeap = new PriorityQueue<>();
 
-        for(int num : nums){
-            minHeap.add(num);
-
+        for(int i=0;i<nums.length;i++){
+            minHeap.add(nums[i]);
             if(minHeap.size() > k)minHeap.poll();
         }
 
-        return minHeap.peek();
+        return minHeap.poll();
     }
 }
